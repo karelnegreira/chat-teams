@@ -149,6 +149,7 @@ export const Message = ({
                                     (edited)
                                 </span>
                             ) : null}
+                            {JSON.stringify(reactions)}
                         </div>     
                     )}
                     </div>
@@ -217,6 +218,7 @@ export const Message = ({
                         {updatedAt ? (
                             <span className="text-xs text-muted-foreground" >(edited)</span>
                         ) : null}
+                        {JSON.stringify(reactions)}
                     </div>
                     )}
                 </div>
