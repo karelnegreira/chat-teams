@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useRemoveMessage } from "@/features/messages/api/use-remove-message";
 import { useConfirm } from "@/hooks/use-confirm";
+import { useToggleReactions } from "@/features/reactions/api/use-toggle-reaction";
 
 const Renderer = dynamic(() => import("@/components/renderer"), { ssr: false})
 const Editor = dynamic(() => import ("@/components/editor"), { ssr: false })
@@ -71,8 +72,17 @@ export const Message = ({
 
     const { mutate: updateMessage, isPending: isUpdatingMessage } = useUpdateMessage()
     const { mutate: removeMessage, isPending: isRemovingMessage } = useRemoveMessage()
+    const { mutate: toggleReaction, isPending: isToggleReaction } = useToggleReactions()
 
-    const isPending = isUpdatingMessage
+    const isPending = isUpdatingMessage;
+
+    const handleReaction = (value: string) => {
+        toggleReaction({ messageId: id, value }, {
+            onError: () => {
+                toast.error("Failed to set reaction")
+            }
+        })
+    }
 
     const handleDelete = async () => {
         const ok = await confirm()
@@ -149,7 +159,7 @@ export const Message = ({
                             handleEdit={() => setEditingId(id)}
                             handleThread={() => {}}
                             handleDelete={handleDelete}
-                            handleReaction={() => {}}
+                            handleReaction={handleReaction}
                             hideThreadButton={hideThreadButton}
                         />
                 )}
@@ -217,7 +227,7 @@ export const Message = ({
                         handleEdit={() => setEditingId(id)}
                         handleThread={() => {}}
                         handleDelete={handleDelete}
-                        handleReaction={() => {}}
+                        handleReaction={handleReaction}
                         hideThreadButton={hideThreadButton}
                     />
                 )}
