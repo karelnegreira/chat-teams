@@ -3,6 +3,8 @@ import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import { Doc, Id } from "../../convex/_generated/dataModel";
 import { cn } from "@/lib/utils";
 import { Hint } from './hint';
+import { EmojiPopover } from "./emoji-popover";
+import { MdOutlineAddReaction } from 'react-icons/md';
 
 interface ReactionsProps {
     data: Array<
@@ -48,6 +50,15 @@ export const Reactions = ({data, onChange }: ReactionsProps) => {
                     </Hint>
                 ))
             }
+            <EmojiPopover 
+                hint="Add reaction" 
+                onEmojiSelect={(emoji) => onChange(emoji.native)}
+            >
+                <button>
+                    <MdOutlineAddReaction />
+                </button>
+
+            </EmojiPopover>
         </div>
-    )
-}
+    );
+};
