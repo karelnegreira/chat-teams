@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useRemoveMessage } from "@/features/messages/api/use-remove-message";
 import { useConfirm } from "@/hooks/use-confirm";
 import { useToggleReactions } from "@/features/reactions/api/use-toggle-reaction";
+import { Reactions } from "./reactions";
 
 const Renderer = dynamic(() => import("@/components/renderer"), { ssr: false})
 const Editor = dynamic(() => import ("@/components/editor"), { ssr: false })
@@ -149,7 +150,7 @@ export const Message = ({
                                     (edited)
                                 </span>
                             ) : null}
-                            {JSON.stringify(reactions)}
+                            <Reactions data={reactions} onChange={handleReaction}/>
                         </div>     
                     )}
                     </div>
@@ -218,7 +219,7 @@ export const Message = ({
                         {updatedAt ? (
                             <span className="text-xs text-muted-foreground" >(edited)</span>
                         ) : null}
-                        {JSON.stringify(reactions)}
+                        <Reactions data={reactions} onChange={handleReaction}/>
                     </div>
                     )}
                 </div>
