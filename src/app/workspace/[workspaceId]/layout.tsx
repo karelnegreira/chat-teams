@@ -5,12 +5,19 @@ import { Toolbar } from "./toolbar";
 
 import  { ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@/components/ui/resizable';
 import { WorkspaceSidebar } from "./workspace-sidebar";
+import { usePanel } from "@/hooks/use-panel";
 
 interface WorkspaceIdLayoutProps {
     children: React.ReactNode, 
 }
 
 const WorkspaceLayout = ({children}: WorkspaceIdLayoutProps) => {
+
+  const { parentMessageId, onClose } = usePanel()
+
+  const showPanel = !!parentMessageId
+
+
   return (
     <div className="h-full">
       <Toolbar />
@@ -31,6 +38,14 @@ const WorkspaceLayout = ({children}: WorkspaceIdLayoutProps) => {
           <ResizablePanel minSize={20}>
             {children}
           </ResizablePanel> 
+          {showPanel && (
+            <>
+              <ResizableHandle withHandle />
+              <ResizablePanel minSize={20} defaultSize={29}>
+                Load thread
+              </ResizablePanel>
+            </>
+          )}
         </ResizablePanelGroup>
       </div>
     </div>

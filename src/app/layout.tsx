@@ -7,6 +7,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from '@/components/ui/sonner';
 
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { CreateWorksSpaceModal } from "@/features/workspaces/components/create-workspace-modal";
 import { Modals } from "@/components/modals";
@@ -32,7 +33,9 @@ export default function RootLayout({
               <JotaiProvider>
                 <Toaster />
                 <Modals />
-                {children}
+                <NuqsAdapter>
+                  {children}
+                </NuqsAdapter>
               </JotaiProvider>
             </ConvexClientProvider>
           </body>
