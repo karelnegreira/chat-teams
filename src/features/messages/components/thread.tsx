@@ -7,7 +7,7 @@ interface ThreadProps {
     onClose: () => void
 }
 
-export const Thread = ({messageId, onClose}: ThreadProps) => {
+export const Thread = ({ messageId, onClose }: ThreadProps) => {
     return (
         <div className="h-full flex flex-col">
             <div className="flex h-[49px] justify-between items-center px-4 border-b">
