@@ -10,7 +10,7 @@ interface ThreadProps {
 export const Thread = ({messageId, onClose}: ThreadProps) => {
     return (
         <div className="h-full flex flex-col">
-            <div className="flex justify-between items-center p-4 border-b">
+            <div className="flex h-[49px] justify-between items-center px-4 border-b">
                 <p className="text-lg font-bold">Thread</p>
                 <Button onClick={onClose} size="iconSm">
                     <XIcon className="size-5 stroke-[1.5]"/>
