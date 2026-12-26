@@ -1,6 +1,6 @@
 
 import { differenceInMinutes, format, isToday, isYesterday } from 'date-fns';
-import { GetMessagesReturnType } from "@/features/messages/api/use_get_message";
+import { GetMessagesReturnType } from "@/features/messages/api/use_get_messages";
 import { Message } from './message';
 import { ChannelHero } from './channel-hero';
 import { useState } from 'react';
