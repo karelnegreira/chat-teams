@@ -30,7 +30,7 @@ export const Thread = ({ messageId, onClose }: ThreadProps) => {
                 </div>
                 <div className="flex flex-col gap-y-2 h-full items-center justify-center">
                     <AlertTriangle className="size-5 animate-spin text-muted-foreground" />
-                    <p>Message not found</p>
+                    <p className="text-sm text-muted-foreground">Message not found</p>
                 </div>
             </div>      
         )
