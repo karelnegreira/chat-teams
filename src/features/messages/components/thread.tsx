@@ -13,9 +13,18 @@ export const Thread = ({ messageId, onClose }: ThreadProps) => {
 
     if (loadingMessage) {
         return (
-            <div className="flex h-full items-center justify-center">
-                <Loader className="size-5 animate-spin text-muted-foreground" />
-            </div>
+            <div className="h-full flex flex-col">
+                <div className="flex h-[49px] justify-between items-center px-4 border-b">
+                    <p className="text-lg font-bold">Thread</p>
+                    <Button onClick={onClose} size="iconSm">
+                        <XIcon className="size-5 stroke-[1.5]"/>
+                    </Button>
+                </div>
+                <div className="flex flex-col gap-y-2 h-full items-center justify-center">
+                    <Loader className="size-5 animate-spin text-muted-foreground" />
+                    
+                </div>
+            </div>  
         )
     }
 
@@ -44,6 +53,9 @@ export const Thread = ({ messageId, onClose }: ThreadProps) => {
                     <XIcon className="size-5 stroke-[1.5]"/>
                 </Button>
             </div>
+            {<div>
+                {JSON.stringify(message)}
+            </div>}
         </div>
     )
 }
