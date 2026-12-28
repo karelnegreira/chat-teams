@@ -3,6 +3,9 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import { XIcon, Loader, AlertTriangle } from 'lucide-react'
 import { useGetMessage } from "../api/use_get_message";
 import { Message } from "@/components/message";
+import { useWorkspaceId } from "@/hooks/use-workspace-id";
+import { useCurrentMember } from "@/features/members/api/use-current-member";
+import { useState } from "react";
 
 interface ThreadProps {
     messageId: Id<"messages">
@@ -10,6 +13,10 @@ interface ThreadProps {
 }
 
 export const Thread = ({ messageId, onClose }: ThreadProps) => {
+    const workspaceId = useWorkspaceId()
+    const [editingId, setEditingId] = useState<Id<"messages"> | null>(null)
+
+    const {data: currentMember} = useCurrentMember({workspaceId})
     const { data: message, isLoading: loadingMessage } = useGetMessage({ id: messageId })
 
     if (loadingMessage) {
@@ -59,15 +66,15 @@ export const Thread = ({ messageId, onClose }: ThreadProps) => {
                     memberId={message.memberId}
                     authorImage={message.user.image}
                     authorName={message.user.name}
-                    isAuthor={false}
+                    isAuthor={message.memberId === currentMember?._id}
                     body={message.body}
                     image={message.image}
                     createdAt={message._creationTime}
                     updatedAt={message.updatedAt}
                     id={message._id}
                     reactions={message.reactions}
-                    isEditing={false}
-                    setEditingId={() => {}}
+                    isEditing={editingId === message._id}
+                    setEditingId={setEditingId}
                 />
             </div>}
         </div>
