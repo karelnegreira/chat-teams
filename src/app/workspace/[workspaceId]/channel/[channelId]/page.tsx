@@ -6,7 +6,7 @@ import { useGetChannel } from "@/features/channels/api/use-get-channel";
 import { useChannelId } from "@/hooks/use-channel-id";
 import { Header } from './header';
 import ChatInput from './chat-input';
-import { useGetMessages } from '@/features/messages/api/use_get_message';
+import { useGetMessages } from '@/features/messages/api/use_get_messages';
 import { MessageList } from '@/components/message-list';
 
 const ChannelIdPage = () => {
